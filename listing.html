@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769d2">
+<meta name="robots" content="index,follow">
+<title>اعلان | انلاین بازار</title>
+<meta name="description" content="د انلاین بازار د پېر او پلور اعلانونه.">
+<link rel="canonical" href="https://lalrahmanrohani-source.github.io/online-bazaar/listing.html">
+<link rel="stylesheet" href="style.css">
+<meta property="og:site_name" content="انلاین بازار">
+<meta property="og:type" content="product">
+<meta property="og:title" content="اعلان | انلاین بازار">
+<meta property="og:description" content="د انلاین بازار د پېر او پلور اعلانونه.">
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><div class="logo">🛍️</div><div><b>انلاین بازار</b><small>د پېر او پلور اسانه لار</small></div></a><a class="outline" href="./">ټول اعلانونه</a></header>
+<main id="listingPage"><p class="muted">اعلان بارېږي...</p></main>
+<footer>© <span id="year"></span> انلاین بازار — ټول حقوق خوندي دي</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(()=>{
+ const root=document.getElementById('listingPage'); document.getElementById('year').textContent=new Date().getFullYear();
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const id=new URLSearchParams(location.search).get('id');
+ if(!id){root.innerHTML='<p>اعلان ونه موندل شو. <a href="./">بېرته بازار ته لاړ شئ</a></p>';return;}
+ if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY){root.textContent='د اعلانونو سیستم تنظیم شوی نه دی.';return;}
+ const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
+ db.from('listings').select('*').eq('id',id).eq('is_published',true).maybeSingle().then(({data,error})=>{
+  if(error||!data){root.innerHTML='<p>دا اعلان ونه موندل شو. <a href="./">بېرته بازار ته لاړ شئ</a></p>';return;}
+  const title=data.title+' | انلاین بازار';
+  const desc=(data.description||'').slice(0,155)||`${data.title} په ${data.location||'افغانستان'} کې د انلاین بازار له لارې.`;
+  document.title=title;
+  document.querySelector('meta[name="description"]').content=desc;
+  document.querySelector('meta[property="og:title"]').content=title;
+  document.querySelector('meta[property="og:description"]').content=desc;
+  if(data.photos&&data.photos[0]){let m=document.createElement('meta');m.setAttribute('property','og:image');m.content=data.photos[0];document.head.appendChild(m);}
+  const images=(data.photos||[]).map(u=>`<img src="${esc(u)}" alt="${esc(data.title)}">`).join('');
+  root.innerHTML=`<article class="card" style="max-width:850px;margin:24px auto"><div>${images}</div><div class="cardbody"><h1>${esc(data.title)}</h1><p class="muted">${esc(data.location||'')} · ${esc(data.category||'')}</p><div class="price">${esc(data.price||'د بیې لپاره اړیکه ونیسئ')}</div><p>${esc(data.description||'')}</p><p><b>د مالک نوم:</b> ${esc(data.owner_name||'')}</p><div class="actions"><a class="call" href="tel:${esc(data.phone)}">زنګ وهل</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${String(data.phone||'').replace(/\\D/g,'')}">WhatsApp</a><button class="outline" id="shareListing">شریکول</button></div><p><a href="./">← ټولو اعلانونو ته بېرته تګ</a></p></div></article>`;
+  const ld={"@context":"https://schema.org","@type":"Product","name":data.title,"description":desc,"category":data.category,"image":data.photos||[],"offers":{"@type":"Offer","priceCurrency":"AFN","price":String(data.price||'').replace(/[^0-9.]/g,''),"availability":"https://schema.org/InStock"}};
+  const script=document.createElement('script');script.type='application/ld+json';script.textContent=JSON.stringify(ld);document.head.appendChild(script);
+  document.getElementById('shareListing').onclick=()=>navigator.share?.({title,url:location.href});
+ });
+})();
+</script>
+</body></html>
