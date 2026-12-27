@@ -1,9 +1,11 @@
-د انلاین بازار د Google ثبتولو فایلونه
+د هر اعلان لپاره جلا SEO پاڼه
 
-۱- ټول فایلونه د GitHub د online-bazaar repository په اصلي root کې پورته کړئ.
-۲- ډاډ ترلاسه کړئ چې index.html، sitemap.xml او robots.txt په یوه ځای کې وي.
-۳- GitHub Pages ته د خپرېدو وخت ورکړئ.
-۴- په Google Search Console کې Sitemaps ته لاړ شئ او sitemap.xml ولیکئ او Submit وکړئ.
-۵- د sitemap د لوستلو ازموینه: https://lalrahmanrohani-source.github.io/online-bazaar/sitemap.xml
+۱) ټول فایلونه د GitHub Repository اصلي فولډر ته Upload او زړې نسخې Replace کړئ.
+۲) نوی listing.html فایل هم باید د index.html ترڅنګ وي.
+۳) هر اعلان به ځانګړی لینک ولري، د بېلګې په توګه:
+   https://lalrahmanrohani-source.github.io/online-bazaar/listing.html?id=د-اعلان-ID
+۴) د اصلي پاڼې اعلانونو د «تفصیل وګورئ» لینک اوس جلا پاڼې ته ځي.
+۵) Google کې د نوو اعلانونو ښکاره کېدل سمدستي نه وي؛ د Google د بیا کتلو لپاره وخت پکار دی.
+۶) د Google Search Console په URL Inspection کې د یوه اعلان بشپړ لینک واچوئ او Request Indexing ووهئ.
 
-یادونه: د Sitemap ثبتول د Google د فهرست کېدو ضمانت نه کوي. د هر اعلان جلا پاڼه/URL په دې نسخه کې نشته؛ sitemap یوازې د اصلي ویب‌سایټ پاڼه معرفي کوي.
+یادونه: د GitHub Pages دا نسخه د اعلان معلومات په براوزر کې له Supabase څخه رااخلي. Google باید پاڼه render کړي؛ د هر اعلان د لټون ښکاره کېدل تضمین نه دي. د اتومات sitemap لپاره وروسته د سرور/اتومات build اړتیا شته.
