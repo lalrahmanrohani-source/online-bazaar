@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://lalrahmanrohani-source.github.io/online-bazaar/sitemap.xml
